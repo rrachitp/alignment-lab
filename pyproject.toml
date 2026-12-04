@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "alignment-lab"
+version = "1.0.0"
+description = "The LLM post-training pipeline end to end - pre-training, SFT, LoRA, DPO, evaluation, red-teaming and quantisation - in a Windows desktop app."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "rrachitp" }]
+requires-python = ">=3.10"
+dependencies = ["torch>=2.2", "PySide6>=6.6", "httpx>=0.25"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.5"]
+
+[project.scripts]
+alignlab = "alignlab.__main__:main"
+
+[project.gui-scripts]
+alignlab-app = "alignlab.ui.app:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501", "B008", "I001", "UP007", "B023", "E731", "B905", "E741", "UP045"]
